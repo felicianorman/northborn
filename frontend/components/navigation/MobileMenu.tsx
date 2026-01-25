@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import NavLink from "./NavLink";
 
 interface MobileMenuProps {
@@ -10,12 +10,30 @@ interface MobileMenuProps {
 
 const navigationLinks = [
   { href: "/", label: "Home" },
-  { href: "/articles", label: "Articles" },
-  { href: "/categories", label: "Categories" },
-  { href: "/about", label: "About" },
+  { href: "/tour", label: "Tour" },
+  { href: "/news", label: "News" },
+  { href: "/band", label: "Band" },
+  { href: "/music", label: "Music" },
 ];
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
+
+  // Handle mounting and animation
+  useEffect(() => {
+    if (isOpen) {
+      setShouldRender(true);
+      // Trigger animation after mount
+      setTimeout(() => setIsAnimating(true), 10);
+    } else {
+      setIsAnimating(false);
+      // Wait for animation to finish before unmounting
+      const timer = setTimeout(() => setShouldRender(false), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
   // Prevent body scroll when menu is open
   useEffect(() => {
     if (isOpen) {
@@ -28,32 +46,26 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!shouldRender) return null;
 
   return (
     <>
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/50 z-40 md:hidden"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Menu Panel */}
-      <div className="fixed inset-y-0 right-0 w-64 bg-white dark:bg-zinc-900 z-50 shadow-xl md:hidden transform transition-transform duration-300 ease-in-out">
-        <div className="flex flex-col h-full">
-          {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800">
-            <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-              Menu
-            </span>
+        className={`fixed inset-0 bg-black z-[100] md:hidden transition-opacity duration-300 ease-in-out ${
+          isAnimating ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div className="flex flex-col h-screen">
+          <div className={`flex items-center justify-end p-6 transition-transform duration-300 ease-in-out ${
+            isAnimating ? 'translate-y-0' : '-translate-y-4'
+          }`}>
             <button
               onClick={onClose}
-              className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="p-2 rounded-lg hover:bg-zinc-800 transition-colors"
               aria-label="Close menu"
             >
               <svg
-                className="w-6 h-6 text-zinc-600 dark:text-zinc-400"
+                className="w-6 h-6 text-zinc-400"
                 fill="none"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -66,18 +78,24 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </button>
           </div>
 
-          {/* Navigation Links */}
-          <nav className="flex-1 p-4">
-            <div className="flex flex-col gap-2">
-              {navigationLinks.map((link) => (
-                <NavLink
+          <nav className="flex-1 p-6 flex items-center justify-center bg-black">
+            <div className="flex flex-col gap-4 w-full h-full">
+              {navigationLinks.map((link, index) => (
+                <div
                   key={link.href}
-                  href={link.href}
-                  mobile
-                  onClick={onClose}
+                  className={`transition-all duration-300 ease-in-out ${
+                    isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: `${index * 50}ms` }}
                 >
-                  {link.label}
-                </NavLink>
+                  <NavLink
+                    href={link.href}
+                    mobile
+                    onClick={onClose}
+                  >
+                    {link.label}
+                  </NavLink>
+                </div>
               ))}
             </div>
           </nav>
