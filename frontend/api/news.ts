@@ -42,6 +42,7 @@ export async function getNews(): Promise<NewsListResponse> {
   }
 
   const data = await response.json();
+  console.log(data,'data');
   return data;
 }
 
@@ -62,5 +63,6 @@ export async function getNewsById(id: number | string): Promise<NewsResponse> {
   }
 
   const data = await response.json();
+  console.log(data,'data');
   return data;
 }
