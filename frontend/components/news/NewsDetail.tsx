@@ -34,10 +34,10 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
   const publishedDate = news.publishedAt || news.createdAt;
   const formattedDate = publishedDate
     ? new Date(publishedDate).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
     : "";
 
   // Extract image URL from different possible formats
@@ -53,7 +53,7 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
   const fullImageUrl = imageUrl ? (imageUrl.startsWith("http") ? imageUrl : `${baseUrl}${imageUrl}`) : null;
 
   return (
-    <article className="mx-auto max-w-4xl rounded-lg border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 font-spectral">
+    <article className="p-6 transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 max-w-4xl mx-auto font-spectral">
       <div className="flex flex-col gap-6">
         {/* Date */}
         {formattedDate && (
@@ -84,13 +84,13 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
           </div>
         )}
 
-            {/* Title */}
-            <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">
+        {/* Title */}
+        <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">
           {news.title}
         </h1>
 
         {/* Content */}
-        <div 
+        <div
           className="prose prose-zinc dark:prose-invert max-w-none"
           dangerouslySetInnerHTML={{ __html: news.content }}
         />

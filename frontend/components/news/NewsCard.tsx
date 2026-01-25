@@ -39,7 +39,7 @@ export default function NewsCard({ news }: NewsCardProps) {
     : textContent;
 
   return (
-    <article className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 font-spectral">
+    <article className="p-6 transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900  font-spectral">
       <div className="flex flex-col gap-4">
         {/* Date */}
         {formattedDate && (
@@ -47,16 +47,6 @@ export default function NewsCard({ news }: NewsCardProps) {
             {formattedDate}
           </time>
         )}
-
-        {/* Title */}
-        <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-          <Link
-            href={`/news/${documentId || id}`}
-            className="hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
-          >
-            {title}
-          </Link>
-        </h2>
 
         {fullImageUrl && (
           <div className="relative w-full h-48 overflow-hidden rounded-lg">
@@ -77,6 +67,17 @@ export default function NewsCard({ news }: NewsCardProps) {
             )}
           </div>
         )}
+
+
+        {/* Title */}
+        <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          <Link
+            href={`/news/${documentId || id}`}
+            className="hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+          >
+            {title}
+          </Link>
+        </h2>
 
         {/* Excerpt */}
         <p className="text-zinc-600 dark:text-zinc-400 line-clamp-3">
