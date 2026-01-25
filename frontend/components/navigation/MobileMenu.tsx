@@ -10,9 +10,10 @@ interface MobileMenuProps {
 
 const navigationLinks = [
   { href: "/", label: "Home" },
-  { href: "/articles", label: "Articles" },
-  { href: "/categories", label: "Categories" },
-  { href: "/about", label: "About" },
+  { href: "/tour", label: "Tour" },
+  { href: "/news", label: "News" },
+  { href: "/band", label: "Band" },
+  { href: "/music", label: "Music" },
 ];
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {

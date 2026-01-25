@@ -4,35 +4,40 @@ import { useState } from "react";
 import Link from "next/link";
 import NavLink from "./NavLink";
 import MobileMenu from "./MobileMenu";
+import Image from "next/image";
 
 const navigationLinks = [
   { href: "/", label: "Home" },
-  { href: "/articles", label: "Articles" },
-  { href: "/categories", label: "Categories" },
-  { href: "/about", label: "About" },
+  { href: "/tour", label: "Tour" },
+  { href: "/news", label: "News" },
+  { href: "/band", label: "Band" },
+  { href: "/music", label: "Music" },
 ];
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800">
+    <header className="sticky top-0 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 shadow-sm">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo/Brand */}
+          {/* Logo */}
           <div className="flex-shrink-0">
-            <Link
-              href="/"
-              className="text-xl font-bold text-zinc-900 dark:text-zinc-100 hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors"
-            >
-              Northborn
+            <Link href="/" className="block transition-opacity hover:opacity-80">
+              <Image
+                src="/logo-removebg-preview.png"
+                alt="Northborn"
+                width={180}
+                height={70}
+                priority
+              />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:gap-8">
+          <div className="hidden md:flex md:items-center md:gap-6">
             {navigationLinks.map((link) => (
-              <NavLink key={link.href} href={link.href}>
+              <NavLink href={link.href} key={link.href}>
                 {link.label}
               </NavLink>
             ))}
