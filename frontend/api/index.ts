@@ -4,3 +4,4 @@
  */
 
 export * from "./tours";
+export * from "./news";
