@@ -55,7 +55,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           isAnimating ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-screen">
           <div className={`flex items-center justify-end p-6 transition-transform duration-300 ease-in-out ${
             isAnimating ? 'translate-y-0' : '-translate-y-4'
           }`}>
