@@ -1,61 +1,94 @@
-# 🚀 Getting started with Strapi
+# Northborn
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+A full-stack blog application built with Strapi v5 (headless CMS) and Next.js 16.
 
-### `develop`
+## Project Structure
 
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
+This is a monorepo containing:
 
-```
+- **`server/`** - Strapi v5 headless CMS backend (TypeScript)
+- **`frontend/`** - Next.js 16 frontend with App Router and Tailwind CSS 4 (TypeScript)
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js >= 20.0.0 <= 24.x.x
+- npm >= 6.0.0
+
+### Backend Setup (Strapi)
+
+```bash
+cd server
+npm install
+
+# Copy and configure environment variables
+cp .env.example .env
+# Edit .env and set your keys
+
+# Seed example data (first run only)
+npm run seed:example
+
+# Start development server
 npm run develop
-# or
-yarn develop
 ```
 
-### `start`
+The Strapi admin panel will be available at http://localhost:1337/admin
 
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
+### Frontend Setup (Next.js)
 
-```
-npm run start
-# or
-yarn start
-```
+```bash
+cd frontend
+npm install
 
-### `build`
-
-Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
-
-```
-npm run build
-# or
-yarn build
+# Start development server
+npm run dev
 ```
 
-## ⚙️ Deployment
+The Next.js frontend will be available at http://localhost:3000
 
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
+## Available Commands
 
+### Backend (server/)
+
+```bash
+npm run develop      # Development with hot-reload
+npm run build        # Build for production
+npm run start        # Start production server
+npm run seed:example # Seed database with example data
 ```
-yarn strapi deploy
+
+### Frontend (frontend/)
+
+```bash
+npm run dev    # Development server
+npm run build  # Build for production
+npm run start  # Start production server
+npm run lint   # Run ESLint
 ```
 
-## 📚 Learn more
+## Content Types
 
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
+The Strapi backend includes the following content types:
 
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
+- **Article** - Blog posts with cover images, authors, categories, and dynamic content blocks
+- **Author** - Author profiles with avatars
+- **Category** - Article categories
+- **Global** - Site-wide settings (favicon, SEO defaults)
+- **About** - About page content with dynamic blocks
 
-## ✨ Community
+## Learn More
 
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
+### Strapi
 
----
+- [Strapi Documentation](https://docs.strapi.io)
+- [Strapi Community Discord](https://discord.strapi.io)
 
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+### Next.js
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Learn Next.js](https://nextjs.org/learn)
+
+## License
+
+See `license.txt` for details.
