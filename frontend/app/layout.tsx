@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Special_Elite } from "next/font/google";
+import { Geist, Geist_Mono, Special_Elite, Spectral } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/navigation/Navigation";
 
@@ -19,6 +19,12 @@ const specialElite = Special_Elite({
   subsets: ["latin"],
 });
 
+const spectral = Spectral({
+  weight: ["400", "600", "700"],
+  variable: "--font-spectral",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Northborn - Blog",
   description: "A blog powered by Strapi and Next.js",
@@ -32,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${specialElite.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${specialElite.variable} ${spectral.variable} antialiased`}
       >
         <Navigation />
         {children}
