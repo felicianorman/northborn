@@ -18,7 +18,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
         <div className="mb-8">
           <Link
             href="/news"
-            className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors font-spectral"
           >
             <svg
               className="h-4 w-4"

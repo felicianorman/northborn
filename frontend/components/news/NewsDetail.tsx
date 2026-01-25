@@ -53,7 +53,7 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
   const fullImageUrl = imageUrl ? (imageUrl.startsWith("http") ? imageUrl : `${baseUrl}${imageUrl}`) : null;
 
   return (
-    <article className="mx-auto max-w-4xl rounded-lg border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <article className="mx-auto max-w-4xl rounded-lg border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 font-spectral">
       <div className="flex flex-col gap-6">
         {/* Date */}
         {formattedDate && (
@@ -62,10 +62,6 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
           </time>
         )}
 
-        {/* Title */}
-        <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">
-          {news.title}
-        </h1>
 
         {/* Image */}
         {fullImageUrl && (
@@ -87,6 +83,11 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
             )}
           </div>
         )}
+
+            {/* Title */}
+            <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">
+          {news.title}
+        </h1>
 
         {/* Content */}
         <div 

@@ -8,7 +8,7 @@ interface NewsCardProps {
 
 export default function NewsCard({ news }: NewsCardProps) {
   const { id, documentId, title, image, content, publishedAt, createdAt } = news;
-  
+
   // Extract image URL from different possible formats
   const getImageUrl = () => {
     if (!image) return null;
@@ -25,32 +25,32 @@ export default function NewsCard({ news }: NewsCardProps) {
   const publishedDate = publishedAt || createdAt;
   const formattedDate = publishedDate
     ? new Date(publishedDate).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
     : "";
 
   // Extract excerpt from content (first 150 characters)
   // Remove HTML tags if present
   const textContent = content.replace(/<[^>]*>/g, "").trim();
-  const excerpt = textContent.length > 150 
-    ? `${textContent.substring(0, 150)}...` 
+  const excerpt = textContent.length > 150
+    ? `${textContent.substring(0, 150)}...`
     : textContent;
 
   return (
-    <article className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
+    <article className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 font-spectral">
       <div className="flex flex-col gap-4">
         {/* Date */}
         {formattedDate && (
-          <time className="text-sm text-zinc-500 dark:text-zinc-400">
+          <time className="text-sm text-zinc-500 dark:text-zinc-400 font-spectral">
             {formattedDate}
           </time>
         )}
 
         {/* Title */}
         <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-          <Link 
+          <Link
             href={`/news/${documentId || id}`}
             className="hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
           >
