@@ -14,8 +14,8 @@ export default function NavLink({ href, children, mobile = false, onClick }: Nav
   const pathname = usePathname();
   const isActive = pathname === href;
 
-  const baseClasses = "transition-colors font-medium";
-  const desktopClasses = "hover:text-zinc-900 dark:hover:text-zinc-100";
+  const baseClasses = "transition-colors font-medium font-display";
+  const desktopClasses = "hover:text-zinc-900 dark:hover:text-zinc-100 text-base";
   const mobileClasses = "block py-3 text-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 px-4 rounded-lg";
   const activeClasses = isActive
     ? "text-zinc-900 dark:text-zinc-100"
