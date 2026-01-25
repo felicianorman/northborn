@@ -37,7 +37,7 @@ export default async function TourList({
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-6">
       {tours.map((tour: Tour) => {
         // Format date for display
         const formattedDate = tour.Date
@@ -52,7 +52,7 @@ export default async function TourList({
         return (
           <div
             key={tour.id}
-            className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+            className="rounded-lg  p-6  hover:shadow-md dark:bg-zinc-900"
           >
             <div className="flex flex-col gap-4">
               {/* Date */}
