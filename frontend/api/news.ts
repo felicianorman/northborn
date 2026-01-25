@@ -2,6 +2,7 @@ export interface News {
   id: number;
   documentId: string;
   title: string;
+  image?: string | { url: string } | null;
   content: string;
   createdAt: string;
   updatedAt: string;
@@ -27,9 +28,10 @@ export interface NewsResponse {
 
 export async function getNews(): Promise<NewsListResponse> {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:1337";
-  const url = `${baseUrl}/api/news`;
+  const url = new URL(`${baseUrl}/api/news`);
+  url.searchParams.append("populate", "image");
 
-  const response = await fetch(url, {
+  const response = await fetch(url.toString(), {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -42,15 +44,15 @@ export async function getNews(): Promise<NewsListResponse> {
   }
 
   const data = await response.json();
-  console.log(data,'data');
   return data;
 }
 
 export async function getNewsById(id: number | string): Promise<NewsResponse> {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:1337";
-  const url = `${baseUrl}/api/news/${id}`;
+  const url = new URL(`${baseUrl}/api/news/${id}`);
+  url.searchParams.append("populate", "image");
 
-  const response = await fetch(url, {
+  const response = await fetch(url.toString(), {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -63,6 +65,5 @@ export async function getNewsById(id: number | string): Promise<NewsResponse> {
   }
 
   const data = await response.json();
-  console.log(data,'data');
   return data;
 }

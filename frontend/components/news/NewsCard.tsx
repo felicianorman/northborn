@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { News } from "@/api/news";
 
 interface NewsCardProps {
@@ -6,7 +7,19 @@ interface NewsCardProps {
 }
 
 export default function NewsCard({ news }: NewsCardProps) {
-  const { id, title, content, publishedAt, createdAt } = news;
+  const { id, documentId, title, image, content, publishedAt, createdAt } = news;
+  
+  // Extract image URL from different possible formats
+  const getImageUrl = () => {
+    if (!image) return null;
+    if (typeof image === "string") return image;
+    if (typeof image === "object" && image.url) return image.url;
+    return null;
+  };
+
+  const imageUrl = getImageUrl();
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:1337";
+  const fullImageUrl = imageUrl ? (imageUrl.startsWith("http") ? imageUrl : `${baseUrl}${imageUrl}`) : null;
 
   // Format date for display
   const publishedDate = publishedAt || createdAt;
@@ -38,12 +51,32 @@ export default function NewsCard({ news }: NewsCardProps) {
         {/* Title */}
         <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
           <Link 
-            href={`/news/${id}`}
+            href={`/news/${documentId || id}`}
             className="hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
           >
             {title}
           </Link>
         </h2>
+
+        {fullImageUrl && (
+          <div className="relative w-full h-48 overflow-hidden rounded-lg">
+            {fullImageUrl.includes("localhost") || fullImageUrl.includes("127.0.0.1") ? (
+              <img
+                src={fullImageUrl}
+                alt={title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <Image
+                src={fullImageUrl}
+                alt={title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              />
+            )}
+          </div>
+        )}
 
         {/* Excerpt */}
         <p className="text-zinc-600 dark:text-zinc-400 line-clamp-3">
@@ -53,7 +86,7 @@ export default function NewsCard({ news }: NewsCardProps) {
         {/* Read More Link */}
         <div>
           <Link
-            href={`/news/${id}`}
+            href={`/news/${documentId || id}`}
             className="inline-flex items-center gap-2 text-sm font-medium text-zinc-900 dark:text-zinc-50 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
           >
             Read more
