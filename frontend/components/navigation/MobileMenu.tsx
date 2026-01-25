@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import NavLink from "./NavLink";
 
 interface MobileMenuProps {
@@ -17,6 +17,23 @@ const navigationLinks = [
 ];
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
+
+  // Handle mounting and animation
+  useEffect(() => {
+    if (isOpen) {
+      setShouldRender(true);
+      // Trigger animation after mount
+      setTimeout(() => setIsAnimating(true), 10);
+    } else {
+      setIsAnimating(false);
+      // Wait for animation to finish before unmounting
+      const timer = setTimeout(() => setShouldRender(false), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
   // Prevent body scroll when menu is open
   useEffect(() => {
     if (isOpen) {
@@ -29,13 +46,19 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!shouldRender) return null;
 
   return (
     <>
-      <div className="fixed inset-0 bg-black z-[100] md:hidden">
+      <div
+        className={`fixed inset-0 bg-black z-[100] md:hidden transition-opacity duration-300 ease-in-out ${
+          isAnimating ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-end p-6">
+          <div className={`flex items-center justify-end p-6 transition-transform duration-300 ease-in-out ${
+            isAnimating ? 'translate-y-0' : '-translate-y-4'
+          }`}>
             <button
               onClick={onClose}
               className="p-2 rounded-lg hover:bg-zinc-800 transition-colors"
@@ -57,15 +80,22 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
           <nav className="flex-1 p-6 flex items-center justify-center bg-black">
             <div className="flex flex-col gap-4 w-full h-full">
-              {navigationLinks.map((link) => (
-                <NavLink
+              {navigationLinks.map((link, index) => (
+                <div
                   key={link.href}
-                  href={link.href}
-                  mobile
-                  onClick={onClose}
+                  className={`transition-all duration-300 ease-in-out ${
+                    isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: `${index * 50}ms` }}
                 >
-                  {link.label}
-                </NavLink>
+                  <NavLink
+                    href={link.href}
+                    mobile
+                    onClick={onClose}
+                  >
+                    {link.label}
+                  </NavLink>
+                </div>
               ))}
             </div>
           </nav>
