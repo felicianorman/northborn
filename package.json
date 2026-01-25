@@ -1,0 +1,8 @@
+{
+  "name": "northborn",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "server"
+  ]
+}
