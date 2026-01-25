@@ -7,7 +7,6 @@ import MobileMenu from "./MobileMenu";
 import Image from "next/image";
 
 const navigationLinks = [
-  { href: "/", label: "Home" },
   { href: "/tour", label: "Tour" },
   { href: "/news", label: "News" },
   { href: "/band", label: "Band" },
