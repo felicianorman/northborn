@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import NavLink from "./NavLink";
-import MobileMenu from "./MobileMenu";
 import Image from "next/image";
+
+const MobileMenu = dynamic(() => import("./MobileMenu"), { ssr: false });
 
 const navigationLinks = [
   { href: "/tour", label: "Tour" },
@@ -23,11 +25,14 @@ export default function Navigation() {
           <div className="flex-shrink-0">
             <Link href="/" className="block transition-opacity hover:opacity-80">
               <Image
-                src="/logo-removebg-preview.png"
+                src="/logo.png"
                 alt="Northborn"
                 width={180}
                 height={70}
+                sizes="180px"
                 priority
+                fetchPriority="high"
+                quality={70}
               />
             </Link>
           </div>

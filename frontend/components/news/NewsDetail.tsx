@@ -71,6 +71,7 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
                 src={fullImageUrl}
                 alt={news.title}
                 className="w-full h-full object-cover"
+                fetchPriority="high"
               />
             ) : (
               <Image
@@ -79,6 +80,8 @@ export default async function NewsDetail({ id }: NewsDetailProps) {
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 896px"
+                priority
+                fetchPriority="high"
               />
             )}
           </div>

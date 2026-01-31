@@ -2,6 +2,7 @@
   "name": "northborn-frontend",
   "version": "0.1.0",
   "private": true,
+  "browserslist": ["defaults", "not dead", "not ie 11"],
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build",
